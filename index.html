@@ -31,25 +31,72 @@
     </section>
 
     <main id="vins" class="container">
-        <h2 class="section-title">Notre Sélection</h2>
+        <h2 class="section-title">Notre Sélection d'Exception</h2>
+        
+        <div class="filters-container">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="rouge">Rouge</button>
+                <button class="filter-btn" data-filter="blanc">Blanc</button>
+                <button class="filter-btn" data-filter="champagne">Champagne</button>
+            </div>
+            <div class="sort-group">
+                <select id="price-sort">
+                    <option value="default">Trier par</option>
+                    <option value="asc">Prix croissant</option>
+                    <option value="desc">Prix décroissant</option>
+                </select>
+            </div>
+        </div>
+
         <div class="products-grid" id="products-container">
             <!-- Les produits seront injectés via JS -->
         </div>
     </main>
 
-    <div id="cart-modal" class="cart-modal">
-        <div class="cart-content">
-            <span class="close-btn" onclick="toggleCart()">&times;</span>
-            <h2>Votre Panier</h2>
-            <ul id="cart-items">
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Votre Cave</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-body">
+            <ul id="cart-items" class="cart-items-list">
                 <!-- Items du panier -->
             </ul>
-            <div class="cart-total">
-                Total: <span id="cart-total">0€</span>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span id="cart-total">0€</span>
             </div>
-            <button class="btn btn-checkout" onclick="checkout()">Commander</button>
+            <button class="btn btn-checkout" onclick="openCheckoutModal()">Passer commande</button>
         </div>
     </div>
+    <div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Finaliser la commande</h2>
+            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Adresse de livraison</label>
+                    <textarea id="address" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">Confirmer l'achat</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
 
     <footer>
         <p>&copy; 2026 Sorbonne AI Summit - La Cave. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
