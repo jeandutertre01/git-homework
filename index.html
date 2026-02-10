@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cave Sorbonne - Vins d'Exception</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>La Cave Sorbonne</h1>
+            <nav>
+                <a href="#vins">Nos Vins</a>
+                <a href="#histoire">Notre Histoire</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>L'Excellence à la Française</h2>
+            <p>Découvrez notre sélection de grands crus pour le Sommet de l'IA.</p>
+            <a href="#vins" class="btn">Voir la Collection</a>
+        </div>
+    </section>
+
+    <main id="vins" class="container">
+        <h2 class="section-title">Notre Sélection</h2>
+        <div class="products-grid" id="products-container">
+            <!-- Les produits seront injectés via JS -->
+        </div>
+    </main>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Votre Panier</h2>
+            <ul id="cart-items">
+                <!-- Items du panier -->
+            </ul>
+            <div class="cart-total">
+                Total: <span id="cart-total">0€</span>
+            </div>
+            <button class="btn btn-checkout" onclick="checkout()">Commander</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sorbonne AI Summit - La Cave. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
